@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request: {}
+  workflow_dispatch: {}
+
+jobs:
+  unit-test:
+    name: Unit Test
+    runs-on: [self-hosted]
+    steps:
+      - uses: actions/checkout@v1
+      - name: Run unit tests
+        run: |
+          sudo make test
